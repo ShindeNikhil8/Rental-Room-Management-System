@@ -1,0 +1,40 @@
+const express = require('express');
+const healthController = require('../controllers/healthController');
+const authRoutes = require('./authRoutes');
+const propertyRoutes = require('./propertyRoutes');
+const roomRoutes = require('./roomRoutes');
+const tenantRoutes = require('./tenantRoutes');
+const dashboardRoutes = require('./dashboardRoutes');
+const rentRoutes = require('./rentRoutes');
+const depositRoutes = require('./depositRoutes');
+const electricityRoutes = require('./electricityRoutes');
+const documentRoutes = require('./documentRoutes');
+const vehicleRoutes = require('./vehicleRoutes');
+const expenseRoutes = require('./expenseRoutes');
+const maintenanceRoutes = require('./maintenanceRoutes');
+const visitorRoutes = require('./visitorRoutes');
+const complaintRoutes = require('./complaintRoutes');
+const searchRoutes = require('./searchRoutes');
+const historyRoutes = require('./historyRoutes');
+
+const router = express.Router();
+
+router.use('/auth', authRoutes);
+router.use('/properties', propertyRoutes);
+router.use('/properties/:propertyId/rooms', roomRoutes);
+router.use('/tenants', tenantRoutes);
+router.use('/rents', rentRoutes);
+router.use('/deposits', depositRoutes);
+router.use('/electricity', electricityRoutes);
+router.use('/documents', documentRoutes);
+router.use('/vehicles', vehicleRoutes);
+router.use('/expenses', expenseRoutes);
+router.use('/maintenance', maintenanceRoutes);
+router.use('/visitors', visitorRoutes);
+router.use('/complaints', complaintRoutes);
+router.use('/search', searchRoutes);
+router.use('/history', historyRoutes);
+router.use('/dashboard', dashboardRoutes);
+router.get('/health', healthController.getHealth);
+
+module.exports = router;
